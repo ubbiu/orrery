@@ -1,0 +1,378 @@
+:root {
+  --umbra: #0b0c0f;
+  --basalt: #1b1d22;
+  --regolith: #e4dfd4;
+  --limb: #9fc0d2;
+  --vermilion: #ef6a4c;
+  --gutter: max(5vw, 20px);
+  --display: "Libre Caslon Display", Georgia, serif;
+  --text: "Hanken Grotesk Variable", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+/* Room for the scrollbar is kept while loading, so nothing shifts when it appears. */
+html { background: var(--umbra); color-scheme: dark; scrollbar-gutter: stable; }
+html.is-loading { overflow: hidden; }
+/* Nothing behind the loading screen can be reached with the keyboard. */
+html.is-loading :is(main, .menu, .motion) { visibility: hidden; }
+body { margin: 0; color: var(--regolith); font: 1.0625rem/1.55 var(--text); overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--limb); outline-offset: 4px; }
+section:focus { outline: none; }
+
+/* The 3D view stays put behind the page while the text scrolls. */
+.stage { position: fixed; inset: 0; height: 100lvh; background: #050608; transition: opacity 0.32s ease; }
+.stage.is-faded { opacity: 0; }
+.stage::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(5 6 8 / 0.4));
+}
+
+.masthead { position: absolute; z-index: 2; top: clamp(18px, 3vw, 34px); left: var(--gutter); font: 1.625rem/1 var(--display); }
+
+main { position: relative; z-index: 1; }
+.opening { min-height: 100svh; display: flex; align-items: center; padding: 110px var(--gutter) 90px; }
+.opening-text { max-width: min(36rem, 46vw); }
+h1 { margin: 0; font: 400 clamp(2.75rem, 6.4vw, 6rem) / 1.02 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.opening p { margin: 1.4rem 0 2rem; font-size: 1.1875rem; max-width: 32ch; }
+.begin {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 2px;
+  border: 1px solid rgb(228 223 212 / 0.7); color: var(--regolith); font-weight: 600; text-decoration: none; transition: background-color 0.2s, color 0.2s;
+}
+.begin:hover { background: var(--regolith); color: var(--umbra); }
+
+/* Each stop: its words stay pinned while the camera holds, then a stretch of scroll for the flight. */
+.stop { height: 190svh; margin-top: 130svh; }
+#sun { margin-top: 220svh; }
+.hold { position: sticky; top: 0; overflow: clip; height: 100svh; display: flex; align-items: center; padding: 90px var(--gutter) 110px; }
+.hold .panel { max-width: min(30rem, 42vw); text-shadow: 0 0 24px rgb(5 6 8 / 0.9); }
+h2 { margin: 0; font: 400 clamp(3.25rem, 8vw, 7.5rem) / 1 var(--display); letter-spacing: -0.01em; }
+.hold p { margin: 1rem 0 0; }
+.hold .lede { font-size: 1.3125rem; line-height: 1.4; text-wrap: balance; }
+.hold .text { max-width: 44ch; color: #d3cec3; text-wrap: pretty; }
+.hold .light { font-size: 1rem; color: #d3cec3; text-wrap: balance; }
+/* A soft shadow keeps stars and glare from showing through the words. */
+.hold .panel { position: relative; }
+.hold .panel::before {
+  content: ""; position: absolute; z-index: -1; inset: -3.5rem -4rem; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(5 6 8 / 0.78) 55%, transparent);
+}
+/* Three figures set like a museum label: the number leads, a hairline divides. */
+.has-facts { height: 235svh; }
+.facts { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.facts li { display: grid; grid-template-columns: 9.5rem 1fr; align-items: baseline; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid rgb(228 223 212 / 0.28); }
+.facts strong { font: 400 1.875rem/1.1 var(--display); white-space: nowrap; }
+.facts span { line-height: 1.35; }
+.at-sun .hold, .at-earth .hold, .at-uranus .hold { justify-content: flex-end; }
+.at-earth .hold, .at-mercury .hold, .at-jupiter .hold { align-items: flex-end; }
+.has-facts .hold .panel { max-width: min(31rem, 42vw); }
+/* Mars fills the foot of the frame, so its words sit side by side above the horizon. */
+@media (min-aspect-ratio: 1/1) {
+  .at-mars .hold .panel { max-width: none; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 6vw; pointer-events: none; }
+  .at-mars .is-here > :is(.about, .more) { pointer-events: auto; }
+  .at-mars .facts { margin-top: 3.5rem; }
+}
+.at-mars .hold, .at-saturn .hold { align-items: flex-start; }
+
+.is-moving .if-still, .experience:not(.is-moving) .if-moving { display: none; }
+
+/* The closing view: names to go back by, and a target over each world. */
+.at-orrery h2 { font-size: clamp(2.5rem, 4.4vw, 4rem); text-wrap: balance; }
+.at-orrery nav { margin-top: 1.5rem; padding-top: 0.5rem; border-top: 1px solid rgb(228 223 212 / 0.28); }
+.back { list-style: none; margin: 0.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.back a { display: inline-flex; align-items: center; min-height: 44px; padding-right: 0.75rem; font: 400 1.5rem/1 var(--display); color: var(--limb); text-decoration: none; }
+.back a:hover, .back a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.hold .light a { color: var(--limb); }
+.worlds { position: fixed; z-index: 2; inset: 0; height: 100lvh; overflow: clip; pointer-events: none; visibility: hidden; }
+.worlds.is-here { visibility: visible; }
+.worlds a { position: absolute; left: 0; top: 0; color: var(--regolith); text-decoration: none; }
+.worlds a::before { content: ""; position: absolute; width: var(--size, 30px); height: var(--size, 30px); translate: -50% -50%; border-radius: 50%; pointer-events: auto; }
+.worlds.is-here a.is-lit { z-index: 1; }
+.worlds a.is-lit::before { box-shadow: 0 0 0 1.5px var(--limb); }
+.worlds span {
+  position: absolute; left: calc(var(--size, 30px) / 2 + 8px); translate: 0 -50%; padding: 0.15rem 0.5rem; border-radius: 2px;
+  background: rgb(5 6 8 / 0.8); font-size: 1rem; white-space: nowrap; opacity: 0;
+}
+.worlds a.is-lit span { opacity: 1; }
+
+/* Without 3D every panel stays visible. */
+.is-ready .panel { opacity: 0; transition: opacity 0.6s ease; }
+.is-ready .panel.is-here { opacity: 1; }
+.is-ready .panel:not(.is-here) { pointer-events: none; }
+.is-ready .panel:focus-within { opacity: 1; }
+
+/* With very large text or a very short window the words outgrow the screen, so they scroll in place. */
+.is-ready .panel.is-tight { max-height: 100%; overflow: hidden auto; scrollbar-width: none; background: radial-gradient(farthest-side, rgb(5 6 8 / 0.75) 50%, transparent); }
+.is-ready .panel.is-tight::before { display: none; }
+/* The last lines fade, which shows there is more below. */
+.is-ready .panel.is-tight::after {
+  content: ""; position: sticky; bottom: 0; display: block; grid-column: 1 / -1; height: 2.5rem; pointer-events: none;
+  background: linear-gradient(transparent, rgb(5 6 8 / 0.9));
+}
+.is-ready .has-note::after { visibility: hidden; }
+.is-ready .stop .is-tight .note { inset: 0 0 auto; translate: none; }
+.is-tight :is(.facts li) { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+
+/* Distance from the Sun, to scale. */
+.line {
+  position: fixed; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: max(22px, env(safe-area-inset-bottom));
+  pointer-events: none; display: flex; align-items: center; gap: 16px; font-size: 0.9375rem; opacity: 0; transition: opacity 0.6s ease; text-shadow: 0 0 10px #000;
+}
+.line::before {
+  content: ""; position: absolute; z-index: -1; inset: -34px -100vw -40px; pointer-events: none;
+  background: linear-gradient(transparent, rgb(5 6 8 / 0.75) 65%);
+}
+.line.is-here { opacity: 1; }
+:is(.is-fallback, body:has(.no-script) .experience) .line, .is-loading .line { display: none; }
+.rail { position: relative; flex: 1; height: 1px; background: rgb(228 223 212 / 0.55); container-type: inline-size; }
+.rail i { position: absolute; top: -3px; width: 1px; height: 7px; background: var(--regolith); }
+.rail b {
+  position: absolute; left: 0; top: -5px; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: var(--vermilion);
+  transform: translateX(calc(var(--at, 0) * 100cqw));
+}
+
+.motion {
+  position: fixed; z-index: 3; right: var(--gutter); top: clamp(8px, 2vw, 22px); min-height: 44px; padding: 0 14px; margin-right: -14px; border-radius: 22px;
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgb(11 12 15 / 0.5); border: 0; color: inherit; font: 500 0.9375rem var(--text); cursor: pointer; text-shadow: 0 0 12px #000;
+}
+.switch { width: 34px; height: 20px; border: 1.5px solid var(--regolith); border-radius: 10px; position: relative; background: rgb(11 12 15 / 0.5); }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 11px; height: 11px; border-radius: 50%; background: var(--regolith); transition: transform 0.2s; }
+[aria-pressed="true"] .switch { background: var(--regolith); }
+[aria-pressed="true"] .switch::after { background: var(--umbra); transform: translateX(14px); }
+
+.loader {
+  position: fixed; z-index: 5; inset: 0; display: grid; place-items: center; text-align: center;
+  background: var(--umbra); transition: opacity 0.9s ease, visibility 0s 0.9s;
+}
+.loader p { margin: 18px 0 0; font-variant-numeric: tabular-nums; }
+.loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.skip { position: fixed; z-index: 6; top: -80px; left: 16px; padding: 12px 18px; background: var(--regolith); color: var(--umbra); }
+.skip:focus { top: 16px; }
+
+/* ?still hides the interface and the fades, for making the fallback pictures. */
+.is-still .stage { opacity: 1; transition: none; }
+html:has(.is-still) { scrollbar-gutter: auto; }
+.is-still :is(.masthead, main, .motion, .line) { visibility: hidden; }
+
+/* Tall screens: Earth above, words below. */
+@media (max-aspect-ratio: 1/1) {
+  .opening { align-items: flex-end; padding-bottom: max(8svh, 40px); }
+  .opening-text { max-width: 34rem; }
+  h1 { font-size: clamp(2.5rem, 11vw, 5rem); }
+  .opening::before {
+    content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 40svh; height: 60svh;
+    background: linear-gradient(transparent, rgb(5 6 8 / 0.8) 45%, transparent);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .stop .hold { align-items: flex-end; justify-content: flex-start; padding-bottom: max(13svh, 90px); }
+  .hold .panel, .has-facts .hold .panel { max-width: 32rem; }
+  .has-facts .hold { padding-bottom: 62px; }
+  .has-facts h2 { font-size: clamp(2.75rem, 13vw, 5rem); }
+  .hold p { margin-top: 0.5rem; font-size: 1rem; line-height: 1.4; }
+  .hold .lede { font-size: 1.125rem; }
+  .facts { margin-top: 0.8rem; }
+  .facts li { grid-template-columns: 6.6rem 1fr; padding: 0.3rem 0; }
+  .facts strong { font-size: 1.375rem; }
+  .facts span { font-size: 0.9375rem; }
+  h2 { font-size: clamp(3.25rem, 16vw, 6rem); }
+  .at-orrery h2 { font-size: clamp(2.25rem, 10vw, 4rem); }
+  .at-orrery .hold { padding-bottom: 24px; }
+  .at-orrery nav { margin-top: 0.75rem; padding-top: 0; }
+  .back a { font-size: 1.375rem; }
+}
+/* Laptop windows are wide but not tall, so the words tighten to fit beside the planet. */
+@media (min-aspect-ratio: 1/1) and (max-height: 800px) {
+  .hold { padding-block: 76px 72px; }
+  .at-orrery .hold { padding-bottom: 40px; }
+  h2 { font-size: clamp(3rem, 11vh, 5.5rem); }
+  .at-orrery h2 { font-size: clamp(2.5rem, 7.5vh, 3.75rem); }
+  .hold p { margin-top: 0.6rem; }
+  .hold .lede { font-size: 1.1875rem; }
+  .hold .text { font-size: 1rem; line-height: 1.45; }
+  .facts { margin-top: 0.9rem; }
+  .facts li { padding: 0.3rem 0; }
+  .facts strong { font-size: 1.5rem; }
+  .at-orrery nav { margin-top: 1rem; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 640px) {
+  .hold { padding-block: 60px 56px; }
+  .at-orrery .hold { padding-bottom: 24px; }
+  h2 { font-size: 2.75rem; }
+  .at-orrery h2 { font-size: 2.5rem; }
+  .hold p { margin-top: 0.4rem; line-height: 1.35; }
+  .hold .light { font-size: 0.9375rem; }
+  .facts { margin-top: 0.6rem; }
+  .facts li { padding: 0.2rem 0; }
+  .facts strong { font-size: 1.25rem; }
+  .at-orrery nav { margin-top: 0.6rem; }
+  .back a { font-size: 1.3125rem; min-height: 40px; }
+}
+/* Phones held sideways have little height. */
+@media (max-height: 480px) {
+  .opening { padding-block: 64px 24px; }
+  h1 { font-size: 2.5rem; }
+  .opening p { margin: 0.8rem 0 1.1rem; }
+  .hold { padding-block: 44px 50px; }
+  h2, .has-facts h2 { font-size: 2.25rem; }
+  .hold p, .hold .text, .hold .light { margin-top: 0.3rem; font-size: 0.875rem; line-height: 1.35; }
+  .hold .lede { font-size: 1rem; }
+  .facts, .at-mars .facts { margin-top: 0.5rem; }
+  .facts li { grid-template-columns: 5.6rem 1fr; padding: 0.15rem 0; }
+  .facts strong { font-size: 1.125rem; }
+  .facts span { font-size: 0.875rem; }
+  .at-orrery .hold { padding-bottom: 16px; }
+  .at-orrery h2 { font-size: 2rem; }
+  .at-orrery nav { margin-top: 0.4rem; padding-top: 0; }
+  .back { margin-top: 0; }
+  .back a { font-size: 1.125rem; min-height: 32px; }
+}
+/* The planet's handle covers the screen but only its disc can be touched. Vertical swipes always scroll. */
+.handle {
+  position: fixed; inset: 0; height: 100lvh; outline: none; cursor: grab; touch-action: pan-y pinch-zoom;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  clip-path: circle(calc(var(--r, 0px) + 6px) at var(--x, 50%) var(--y, 50%)); pointer-events: none;
+}
+.is-here > .handle, .is-here > .hold > .handle { pointer-events: auto; }
+.handle:focus-visible {
+  background: radial-gradient(circle at var(--x) var(--y), transparent calc(var(--r) + 2px), var(--limb) calc(var(--r) + 3px), var(--limb) calc(var(--r) + 5px), transparent calc(var(--r) + 6px));
+}
+.is-turning, .is-turning * { cursor: grabbing !important; }
+.opening-text { position: relative; z-index: 1; }
+
+/* Hotspots: a ring pinned to the surface, with its name beside it where there is room. */
+.spots { list-style: none; margin: 0; padding: 0; }
+.spot {
+  position: fixed; z-index: 1; left: -24px; top: -24px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: var(--regolith); font: 500 0.9375rem/1.2 var(--text); cursor: pointer; pointer-events: none; opacity: 0; transition: opacity 0.35s ease;
+}
+.is-here .spot:not(.is-away) { opacity: 1; pointer-events: auto; }
+.spot::before {
+  content: ""; position: absolute; inset: 14px; border-radius: 50%; background: var(--vermilion); background-clip: content-box; padding: 4px;
+  border: 2px solid var(--regolith); box-shadow: 0 0 0 1.5px rgb(5 6 8 / 0.7), inset 0 0 0 4px rgb(5 6 8 / 0.55); transition: scale 0.2s ease;
+}
+.spot:hover::before, .spot:focus-visible::before, .spot[aria-expanded="true"]::before { scale: 1.25; }
+.is-moving .spot[aria-expanded="false"]::after {
+  content: ""; position: absolute; inset: 14px; border-radius: 50%; border: 1.5px solid var(--regolith); pointer-events: none; animation: ripple 3.6s ease-out infinite;
+}
+@keyframes ripple { 0%, 45% { scale: 1; opacity: 0; } 50% { opacity: 0.7; } 100% { scale: 2; opacity: 0; } }
+.spot span {
+  position: absolute; left: 40px; top: 50%; translate: 0 -50%; padding: 0.2rem 0.55rem; border-radius: 2px; background: rgb(5 6 8 / 0.72); white-space: nowrap;
+  text-shadow: none; pointer-events: none; transition: opacity 0.2s;
+}
+.spot.is-right span { left: auto; right: 40px; }
+.spot:focus-visible { outline-offset: -4px; }
+.has-note .spot span { opacity: 0; }
+.has-note .spot:is(:hover, :focus-visible) span { opacity: 1; }
+
+/* A note takes the place of the stop's words, so it never covers the planet. */
+.is-ready .panel > :is(.about, .more) { transition: opacity 0.35s ease, visibility 0s; }
+.is-ready .has-note > :is(.about, .more) { opacity: 0; pointer-events: none; }
+.is-ready .has-note > .more { visibility: hidden; transition: opacity 0.35s ease, visibility 0s 0.35s; }
+.note { position: absolute; left: 0; bottom: 0; width: min(100%, 30rem); visibility: hidden; opacity: 0; outline: none; transition: opacity 0.35s ease, visibility 0s 0.35s; }
+.at-sun .note, .at-venus .note, .at-uranus .note, .at-neptune .note { bottom: auto; top: 50%; translate: 0 -50%; }
+.at-mars .note, .at-saturn .note { bottom: auto; top: 0; }
+/* The soft shadow moves from behind the words to behind the note. */
+.is-ready .panel::before { transition: opacity 0.35s ease; }
+.is-ready .has-note::before { opacity: 0; }
+.note::before {
+  content: ""; position: absolute; z-index: -1; inset: -3.5rem -4rem; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(5 6 8 / 0.8) 60%, transparent);
+}
+.is-here .note.is-open { visibility: visible; opacity: 1; transition: opacity 0.5s ease 0.15s, visibility 0s; }
+.note h3 { margin: 0; font: 400 clamp(2.25rem, 4.6vw, 4rem) / 1.05 var(--display); text-wrap: balance; }
+.note p { font-size: 1.125rem; line-height: 1.5; max-width: 40ch; text-wrap: pretty; }
+.note [data-close] {
+  margin-top: 1.25rem; min-height: 48px; padding: 0 20px; border: 1px solid rgb(228 223 212 / 0.7); border-radius: 2px;
+  background: none; color: var(--regolith); font: 600 1rem var(--text); cursor: pointer; transition: background-color 0.2s, color 0.2s;
+}
+.note [data-close]:hover { background: var(--regolith); color: var(--umbra); }
+
+/* Without 3D, or without scripts, each stop has its own picture and the notes are simply part of the text. */
+.still { display: none; }
+:is(.is-fallback, body:has(.no-script) .experience) .still { display: block; position: absolute; z-index: -1; inset: 0; clip-path: inset(0); }
+:is(.is-fallback, body:has(.no-script) .experience) .still img { position: sticky; top: 0; display: block; width: 100%; height: 100svh; object-fit: cover; }
+:is(.is-fallback, body:has(.no-script) .experience) :is(.handle, .spot, .note [data-close], .hint) { display: none; }
+:is(.is-fallback, body:has(.no-script) .experience) .note { position: static; visibility: visible; opacity: 1; margin-top: 1.25rem; translate: none; }
+:is(.is-fallback, body:has(.no-script) .experience) .note::before { display: none; }
+:is(.is-fallback, body:has(.no-script) .experience) .hold .panel::before { inset: -1.5rem -2rem; background: rgb(5 6 8 / 0.8); box-shadow: 0 0 40px 30px rgb(5 6 8 / 0.8); }
+:is(.is-fallback, body:has(.no-script) .experience) .note h3 { font-size: 1.5rem; }
+:is(.is-fallback, body:has(.no-script) .experience) .note p { margin-top: 0.25rem; font-size: 1rem; }
+:is(.is-fallback, body:has(.no-script) .experience) :is(.stop, .hold) { height: auto; min-height: 100svh; }
+:is(.is-fallback, body:has(.no-script) .experience) :is(.stop, .opening) { position: relative; margin-top: 0; }
+:is(.is-fallback, body:has(.no-script) .experience) .hold { position: relative; }
+:is(.is-fallback, body:has(.no-script) .experience) .at-sun .light { display: none; }
+body:has(.no-script) .if-moving { display: none; }
+body:has(.no-script) .if-still { display: inline !important; }
+/* The picture is seen first and the words scroll up over it: on phones, and at Mars, which fills the foot of the frame. */
+@media (max-aspect-ratio: 1/1) {
+  :is(.is-fallback, body:has(.no-script) .experience) .stop .hold { align-items: flex-start; padding-top: 54svh; }
+}
+@media (min-aspect-ratio: 1/1) {
+  :is(.is-fallback, body:has(.no-script) .experience) .at-mars .hold .panel::before { display: none; }
+  :is(.is-fallback, body:has(.no-script) .experience) .at-mars .spots { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; margin-top: 44svh; }
+  :is(.is-fallback, body:has(.no-script) .experience) .at-mars .note { padding: 1.25rem 1.5rem; background: rgb(5 6 8 / 0.85); }
+}
+
+/* The planet menu: one line from the Sun outward. */
+.menu { position: fixed; z-index: 4; right: var(--gutter); top: clamp(8px, 2vw, 22px); }
+.menu > button {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; margin-right: -14px; border: 0; border-radius: 22px;
+  background: rgb(11 12 15 / 0.5); color: inherit; font: 500 0.9375rem var(--text); cursor: pointer; text-shadow: 0 0 12px #000;
+}
+.bars { width: 18px; height: 9px; border-block: 1.5px solid var(--regolith); transition: height 0.2s; }
+[aria-expanded="true"] > .bars { height: 1.5px; }
+.menu-list {
+  position: absolute; right: -14px; top: calc(100% + 8px); width: min(19rem, 100vw - 2 * var(--gutter) + 14px); max-height: calc(100svh - 84px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 1rem 0 0.75rem; background: var(--basalt); border-radius: 3px; box-shadow: 0 18px 50px rgb(0 0 0 / 0.55);
+}
+.menu-list p { margin: 0 1.25rem 0.25rem; text-align: right; font-size: 0.875rem; color: #bdb8ae; }
+.menu-list ol { list-style: none; margin: 0; padding: 0; position: relative; }
+.menu-list ol::before { content: ""; position: absolute; left: 1.7rem; top: 22px; bottom: 22px; width: 1px; background: rgb(228 223 212 / 0.3); }
+.menu-list a {
+  position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 1.25rem 0 3rem;
+  color: var(--regolith); font: 400 1.375rem/1 var(--display); text-decoration: none;
+}
+.menu-list a span { font: 400 0.9375rem var(--text); color: #bdb8ae; font-variant-numeric: tabular-nums; }
+.menu-list a::before { content: ""; position: absolute; left: calc(1.7rem - 3px); width: 7px; height: 7px; border-radius: 50%; background: var(--regolith); }
+.menu-list a:hover { background: rgb(228 223 212 / 0.08); }
+.menu-list a:focus-visible { outline-offset: -3px; }
+.menu-list a[aria-current] { color: #fff; }
+.menu-list a[aria-current]::before { left: calc(1.7rem - 5px); width: 11px; height: 11px; background: var(--vermilion); }
+.motion { right: calc(var(--gutter) + 5.9rem + 24px); margin-right: 0; }
+.is-still .menu { visibility: hidden; }
+@media (max-width: 480px) {
+  .motion, .menu > button { padding-inline: 8px; gap: 7px; }
+  .menu > button { margin-right: -8px; }
+  .menu-list { right: -8px; }
+  .motion { right: calc(var(--gutter) + 3.7rem + 23px); }
+  .masthead { font-size: 1.375rem; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .note, .stop .note { inset: auto auto 0 0; translate: none; }
+  .hold .note p { font-size: 1.0625rem; line-height: 1.45; }
+  .note h3 { font-size: clamp(2rem, 9vw, 3rem); }
+  .note [data-close] { margin-top: 0.9rem; }
+  .spot span { opacity: 0; }
+  .spot:is(:hover, :focus-visible) span { opacity: 1; }
+}
+body:has(.no-script) :is(.loader, .motion, .menu, .line) { display: none; }
+@media (max-height: 480px) {
+  .note h3 { font-size: 1.75rem; }
+  .hold .note p { font-size: 0.9375rem; line-height: 1.4; }
+  .note [data-close] { margin-top: 0.5rem; min-height: 44px; }
+  .menu-list a { min-height: 38px; }
+  .spot span { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader, .switch::after, .begin, .is-ready .panel, .line, .spot, .note, .bars { transition: none; }
+}
+/* High-contrast themes replace colours and drop shadows, so shapes need borders of their own. */
+@media (forced-colors: active) {
+  .begin, .motion, .menu > button, .menu-list, .worlds span, .spot span { border: 1px solid; }
+  .spot::before, .rail, .menu-list a::before, .handle:focus-visible { forced-color-adjust: none; }
+  .switch::after { background: ButtonText; }
+  [aria-pressed="true"] .switch { background: Highlight; }
+  .hold .panel, .opening-text { background: Canvas; }
+}

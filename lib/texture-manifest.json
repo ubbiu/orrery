@@ -1,0 +1,291 @@
+{
+  "earth-day": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/earth-day-mini.webp?v=5000",
+        "bytes": 5000
+      },
+      "2k": {
+        "url": "/textures/earth-day-2k.webp?v=63680",
+        "bytes": 63680
+      },
+      "4k": {
+        "url": "/textures/earth-day-2k.webp?v=63680",
+        "bytes": 63680
+      }
+    }
+  },
+  "earth-night": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/earth-night-mini.webp?v=2020",
+        "bytes": 2020
+      },
+      "2k": {
+        "url": "/textures/earth-night-2k.webp?v=49198",
+        "bytes": 49198
+      },
+      "4k": {
+        "url": "/textures/earth-night-2k.webp?v=49198",
+        "bytes": 49198
+      }
+    }
+  },
+  "earth-clouds": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/earth-clouds-mini.webp?v=5038",
+        "bytes": 5038
+      },
+      "2k": {
+        "url": "/textures/earth-clouds-2k.webp?v=60792",
+        "bytes": 60792
+      },
+      "4k": {
+        "url": "/textures/earth-clouds-2k.webp?v=60792",
+        "bytes": 60792
+      }
+    }
+  },
+  "earth-normal": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/earth-normal-mini.webp?v=6022",
+        "bytes": 6022
+      },
+      "2k": {
+        "url": "/textures/earth-normal-2k.webp?v=219598",
+        "bytes": 219598
+      },
+      "4k": {
+        "url": "/textures/earth-normal-2k.webp?v=219598",
+        "bytes": 219598
+      }
+    }
+  },
+  "earth-ocean": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/earth-ocean-mini.webp?v=3796",
+        "bytes": 3796
+      },
+      "2k": {
+        "url": "/textures/earth-ocean-2k.webp?v=40318",
+        "bytes": 40318
+      },
+      "4k": {
+        "url": "/textures/earth-ocean-2k.webp?v=40318",
+        "bytes": 40318
+      }
+    }
+  },
+  "milky-way": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/milky-way-mini.webp?v=836",
+        "bytes": 836
+      },
+      "2k": {
+        "url": "/textures/milky-way-2k.webp?v=11886",
+        "bytes": 11886
+      },
+      "4k": {
+        "url": "/textures/milky-way-2k.webp?v=11886",
+        "bytes": 11886
+      }
+    }
+  },
+  "sun": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/sun-mini.webp?v=6106",
+        "bytes": 6106
+      },
+      "2k": {
+        "url": "/textures/sun-2k.ktx2?v=362249",
+        "bytes": 362249
+      },
+      "4k": {
+        "url": "/textures/sun-2k.ktx2?v=362249",
+        "bytes": 362249
+      }
+    }
+  },
+  "mercury": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/mercury-mini.webp?v=4850",
+        "bytes": 4850
+      },
+      "2k": {
+        "url": "/textures/mercury-2k.ktx2?v=319394",
+        "bytes": 319394
+      },
+      "4k": {
+        "url": "/textures/mercury-2k.ktx2?v=319394",
+        "bytes": 319394
+      }
+    }
+  },
+  "venus-clouds": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/venus-clouds-mini.webp?v=4806",
+        "bytes": 4806
+      },
+      "2k": {
+        "url": "/textures/venus-clouds-2k.ktx2?v=295236",
+        "bytes": 295236
+      },
+      "4k": {
+        "url": "/textures/venus-clouds-2k.ktx2?v=295236",
+        "bytes": 295236
+      }
+    }
+  },
+  "venus-surface": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/venus-surface-mini.webp?v=10174",
+        "bytes": 10174
+      },
+      "2k": {
+        "url": "/textures/venus-surface-2k.ktx2?v=400287",
+        "bytes": 400287
+      },
+      "4k": {
+        "url": "/textures/venus-surface-2k.ktx2?v=400287",
+        "bytes": 400287
+      }
+    }
+  },
+  "moon": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/moon-mini.webp?v=2752",
+        "bytes": 2752
+      },
+      "2k": {
+        "url": "/textures/moon-2k.ktx2?v=90814",
+        "bytes": 90814
+      },
+      "4k": {
+        "url": "/textures/moon-2k.ktx2?v=90814",
+        "bytes": 90814
+      }
+    }
+  },
+  "mars": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/mars-mini.webp?v=5484",
+        "bytes": 5484
+      },
+      "2k": {
+        "url": "/textures/mars-2k.ktx2?v=295429",
+        "bytes": 295429
+      },
+      "4k": {
+        "url": "/textures/mars-2k.ktx2?v=295429",
+        "bytes": 295429
+      }
+    }
+  },
+  "jupiter": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/jupiter-mini.webp?v=3584",
+        "bytes": 3584
+      },
+      "2k": {
+        "url": "/textures/jupiter-2k.ktx2?v=318825",
+        "bytes": 318825
+      },
+      "4k": {
+        "url": "/textures/jupiter-2k.ktx2?v=318825",
+        "bytes": 318825
+      }
+    }
+  },
+  "saturn": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/saturn-mini.webp?v=1240",
+        "bytes": 1240
+      },
+      "2k": {
+        "url": "/textures/saturn-2k.ktx2?v=75916",
+        "bytes": 75916
+      },
+      "4k": {
+        "url": "/textures/saturn-2k.ktx2?v=75916",
+        "bytes": 75916
+      }
+    }
+  },
+  "saturn-ring": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/saturn-ring-mini.webp?v=750",
+        "bytes": 750
+      },
+      "2k": {
+        "url": "/textures/saturn-ring-2k.webp?v=2808",
+        "bytes": 2808
+      },
+      "4k": {
+        "url": "/textures/saturn-ring-2k.webp?v=2808",
+        "bytes": 2808
+      }
+    }
+  },
+  "uranus": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/uranus-mini.webp?v=502",
+        "bytes": 502
+      },
+      "2k": {
+        "url": "/textures/uranus-2k.ktx2?v=9705",
+        "bytes": 9705
+      },
+      "4k": {
+        "url": "/textures/uranus-2k.ktx2?v=9705",
+        "bytes": 9705
+      }
+    }
+  },
+  "neptune": {
+    "placeholder": true,
+    "files": {
+      "mini": {
+        "url": "/textures/neptune-mini.webp?v=3208",
+        "bytes": 3208
+      },
+      "2k": {
+        "url": "/textures/neptune-2k.ktx2?v=192260",
+        "bytes": 192260
+      },
+      "4k": {
+        "url": "/textures/neptune-2k.ktx2?v=192260",
+        "bytes": 192260
+      }
+    }
+  }
+}

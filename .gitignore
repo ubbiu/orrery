@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+.claude
+next-env.d.ts
+*.tsbuildinfo
+textures-src/*
+!textures-src/.gitkeep
